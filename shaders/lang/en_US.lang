@@ -1,0 +1,87 @@
+profile.COOLEST=Coolest  §7- §aleast heat
+profile.COOL=Cool  §7- §ea bit more
+profile.WARM=Warm  §7- §cmuch more
+profile.comment=Coolest: the lightest possible (no clouds, bloom, waves or swaying plants). Cool: the default balance. Warm: Cool plus real shadows and water that reflects blocks. Even Coolest does more work than shaders off. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+
+screen.LIGHTING=Lighting  §7Heat: §aBasically none
+screen.LIGHTING.comment=Light strengths. None of these change the heat. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+screen.SKY=Sky and Fog  §7Heat: up to §eLow
+screen.SKY.comment=Clouds, stars and haze. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+screen.WATER=Water  §7Heat: up to §6Medium
+screen.WATER.comment=Waves, opacity and reflections. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+screen.POST=Color and Glow  §7Heat: up to §6Medium
+screen.POST.comment=Brightness, color, bloom and vignette. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+screen.WAVING=Waving Plants  §7Heat: up to §eLow
+screen.WAVING.comment=Swaying grass, flowers, crops and leaves. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+screen.SHADOW_SETTINGS=Shadows (Warm)  §7Heat: up to §cHigh
+screen.SHADOW_SETTINGS.comment=Real sun and moon shadows, the most expensive effect in this pack. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+
+option.SUN_STRENGTH=Sunlight  §7Heat: §aBasically none
+option.SUN_STRENGTH.comment=Strength of direct sun and moon light. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.AMBIENT_STRENGTH=Sky Light  §7Heat: §aBasically none
+option.AMBIENT_STRENGTH.comment=Strength of the soft light from the sky. Raise it if shade looks too dark. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.TORCH_STRENGTH=Torch Light  §7Heat: §aBasically none
+option.TORCH_STRENGTH.comment=Strength of light from torches, lanterns and other light blocks. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.EMISSIVE_STRENGTH=Glowing Blocks  §7Heat: §aBasically none
+option.EMISSIVE_STRENGTH.comment=Brightness of blocks that glow, like lava, glowstone and torch flames. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.MIN_LIGHT=Cave Brightness  §7Heat: §aBasically none
+option.MIN_LIGHT.comment=Minimum light in caves. 0 is pitch black. Also follows the vanilla Brightness slider. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.HAND_LIGHT=Held Light  §7Heat: §aBasically none
+option.HAND_LIGHT.comment=Holding a torch or other light block lights up the area around you. Heat: §aBasically none§r. A few math operations per pixel.
+
+option.CLOUDS=Clouds  §7Heat: §eLow
+option.CLOUDS.comment=Soft clouds drawn as part of the sky. Heat: §eLow§r. Three noise lookups for each sky pixel, in a pass that runs anyway.
+option.CLOUD_AMOUNT=Cloud Amount  §7Heat: §aBasically none
+option.CLOUD_AMOUNT.comment=How much of the sky is covered by clouds. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.STAR_BRIGHTNESS=Stars  §7Heat: §aBasically none
+option.STAR_BRIGHTNESS.comment=Brightness of the stars at night. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.FOG_DENSITY=Haze  §7Heat: §aBasically none
+option.FOG_DENSITY.comment=Thickness of the distance haze. The fade at the edge of your render distance always stays on. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+
+option.WATER_WAVES=Waves  §7Heat: §aBasically none
+option.WATER_WAVES.comment=Animated waves on water. Heat: §aBasically none§r. A few math operations for each water pixel.
+option.WAVE_STRENGTH=Wave Height  §7Heat: §aBasically none
+option.WAVE_STRENGTH.comment=How tall the waves look. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.WATER_OPACITY=Water Opacity  §7Heat: §aBasically none
+option.WATER_OPACITY.comment=How much the water hides what's under it. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.WATER_CLOUD_REFLECTIONS=Clouds in Water  §7Heat: §eLow
+option.WATER_CLOUD_REFLECTIONS.comment=Clouds show up in water reflections. Needs Clouds turned on. Heat: §eLow§r. The cloud noise again for each water pixel, only while water is on screen.
+option.WATER_SSR=Block Reflections  §7Heat: §6Medium
+option.WATER_SSR.comment=Water reflects nearby blocks that are on screen. Things off screen can't be reflected and show the sky instead. Heat: §6Medium§r. An extra full-screen pass every frame, plus a short ray search for each water pixel.
+
+option.EXPOSURE=Brightness  §7Heat: §aBasically none
+option.EXPOSURE.comment=Overall image brightness. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.SATURATION=Saturation  §7Heat: §aBasically none
+option.SATURATION.comment=Color intensity. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.BLOOM=Bloom  §7Heat: §6Medium
+option.BLOOM.comment=Soft glow around bright things. Heat: §6Medium§r. The biggest cost in Cool: a blurred copy of the whole screen every frame plus 16 extra texture reads per pixel.
+option.BLOOM_STRENGTH=Bloom Strength  §7Heat: §aBasically none
+option.BLOOM_STRENGTH.comment=How strong the glow is. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.VIGNETTE=Vignette  §7Heat: §aBasically none
+option.VIGNETTE.comment=Slightly darker screen corners. Heat: §aBasically none§r. A few math operations per pixel.
+
+option.WAVING_PLANTS=Waving Plants  §7Heat: §eLow
+option.WAVING_PLANTS.comment=Grass, flowers and crops sway in the wind. Heat: §eLow§r. Extra math for every plant corner (vertex). With Shadows on, it's done again for the shadows.
+option.WAVING_LEAVES=Waving Leaves  §7Heat: §eLow
+option.WAVING_LEAVES.comment=Leaves sway in the wind. Heat: §eLow§r. Extra math for every leaf corner (vertex). With Shadows on, it's done again for the shadows.
+option.WAVING_SPEED=Wind Speed  §7Heat: §aBasically none
+option.WAVING_SPEED.comment=How fast plants and leaves sway. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+
+option.SHADOWS=Shadows  §7Heat: §cHigh
+option.SHADOWS.comment=Real sun and moon shadows. Heat: §cHigh§r. The most expensive effect in this pack: the world near you is drawn a second time from the sun's view every frame. Shadow Distance controls how much.
+option.shadowDistance=Shadow Distance  §7Heat: §cHigh
+option.shadowDistance.comment=How far from you shadows are drawn, in blocks. Beyond it, the regular sky-light shading takes over. Heat: §cHigh§r. This is the setting that controls the cost of shadows: everything within this distance is drawn again every frame, so 96 draws several times as much as 48. If Warm is too hot, try 32 first.
+value.shadowDistance.32.0=32 blocks §a(less heat)
+value.shadowDistance.48.0=48 blocks §7(default)
+value.shadowDistance.64.0=64 blocks §6(more heat)
+value.shadowDistance.96.0=96 blocks §c(much more heat)
+option.SHADOW_MAX_HEIGHT=Shadow Height Limit  §7Heat: §aBasically none
+option.SHADOW_MAX_HEIGHT.comment=Shadows from blocks more than this many blocks above the surface they fall on aren't drawn. That includes giant jungle tree tops. Heat: §aBasically none§r. It's a look choice: the blocks are still drawn into the shadows, so it doesn't save any work.
+value.SHADOW_MAX_HEIGHT.0=Off
+option.shadowMapResolution=Shadow Sharpness  §7Heat: §eLow
+option.shadowMapResolution.comment=Shadow map resolution. Higher is sharper. Heat: §eLow§r. Changes how many shadow pixels are drawn and read, a small part of the shadow cost.
+value.shadowMapResolution.512=512 §a(less heat)
+value.shadowMapResolution.1024=1024 §7(default)
+value.shadowMapResolution.1536=1536 §6(more heat)
+option.SHADOW_ENTITIES=Mob Shadows  §7Heat: §eLow
+option.SHADOW_ENTITIES.comment=Mobs and players cast shadows too. Heat: §eLow§r. Mobs within Shadow Distance are drawn again for the shadows. More with lots of mobs nearby, like at a farm.
