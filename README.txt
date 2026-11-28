@@ -1,6 +1,6 @@
 COOLANT - a lightweight shader pack inspired by the look of Complementary Unbound
 Built for weak laptop GPUs (like the Radeon 820M). Minecraft Java 1.21.11 with Iris + Sodium.
-Original code, made for personal use. Not affiliated with Complementary.
+Original code under the MIT license. Not affiliated with Complementary.
 
 
 INSTALL
@@ -96,7 +96,7 @@ IF SOMETHING GOES WRONG
 - If only Warm has a problem, switch back to Cool (it doesn't use the shadow or
   reflection code at all).
 - Report problems on the project's GitHub page under Issues
-  (github.com/IDepressed/coolant-shaders/issues), with the screenshot, the
+  (github.com/IDepressed/coolant-shader-pack/issues), with the screenshot, the
   log lines, your GPU, and which profile you were using.
 
 

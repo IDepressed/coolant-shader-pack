@@ -56,7 +56,8 @@ make a release, and what's still untested.
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Start here: setup, workflow, rules, release steps, open work |
 | [DESIGN.md](DESIGN.md) | How the pack works, pass by pass, and every Iris behavior it relies on (checked in Iris' source) |
 | [tools/README.md](tools/README.md) | The test tools: compile checks, profile comparison, preview renderer, packaging |
-| [CLAUDE.md](CLAUDE.md) | Short instructions for AI coding agents such as Claude Code |
+| [AGENTS.md](AGENTS.md) | Instructions for AI coding agents (OpenAI Codex, Claude Code and others): setup, rules, commands, review rules |
+| [CLAUDE.md](CLAUDE.md) | Points Claude Code at AGENTS.md |
 | [README.txt](README.txt) | The player guide |
 
 ## Reporting problems

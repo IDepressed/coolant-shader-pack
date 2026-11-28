@@ -23,8 +23,8 @@ In order of priority:
 
 ## 3. Setup
 
-The tools need Python 3, glslangValidator and an OpenGL 4.5 driver. On Linux (or WSL, or a cloud
-sandbox):
+The tools need Python 3, glslangValidator and an OpenGL 4.5 driver. On Ubuntu or Debian (or WSL,
+or a cloud sandbox), `bash tools/setup.sh` installs everything and fetches the release tags. By hand:
 
 ```
 sudo apt-get install -y glslang-tools libegl-mesa0 libgl1-mesa-dri
@@ -146,6 +146,9 @@ Note the Iris and Sodium versions you tested with.
 
 ## 12. Working with AI coding agents
 
-[CLAUDE.md](CLAUDE.md) gives agents such as Claude Code the rules and commands above in short form.
-Claude Code reads it automatically. Agents can't run Minecraft either, so ask them to say clearly
-what they checked and what still needs an in-game test.
+[AGENTS.md](AGENTS.md) gives AI coding agents the rules and commands above in short form, plus
+review rules. OpenAI Codex reads AGENTS.md automatically, and Claude Code reads CLAUDE.md, which
+imports it. When an agent works in a sandbox (for example a Codex environment), use
+`bash tools/setup.sh` as the setup script. Agents can't run Minecraft either, so every pull request
+should say what was checked and what still needs an in-game test, and someone has to try it
+in-game before it's merged into a release.
