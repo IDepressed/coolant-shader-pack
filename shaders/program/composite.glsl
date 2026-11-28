@@ -76,29 +76,63 @@ vec4 traceReflection(vec3 origin, vec3 dir) {
     float invZ0 = 1.0 / origin.z;
     float invZ1 = 1.0 / end.z;
     float prevT = 0.0;
+#ifdef SSR_CLEANUP
+    float prevRayZ = origin.z;
+#endif
     for (int i = 1; i <= SSR_STEPS; i++) {
         float t = tMax * float(i) / float(SSR_STEPS);
         float rayZ = 1.0 / mix(invZ0, invZ1, t);
         float sceneZ = viewZ(texture2D(depthtex1, s0 + d * t).r);
         float behind = sceneZ - rayZ;   // > 0: ray went behind a surface
+#ifdef SSR_CLEANUP
+        float stepDepth = abs(rayZ - prevRayZ);
+#else
         float stepDepth = abs(rayZ - 1.0 / mix(invZ0, invZ1, prevT));
+#endif
         // depthtex1 includes your hand and held item (closer than 1 block); never reflect those
         if (behind > 0.0 && behind < stepDepth + 0.5 && sceneZ < -1.0) {
             // Narrow down where the ray crossed the surface
             float a = prevT;
             float b = t;
+#ifdef SSR_CLEANUP
+            float aZ = prevRayZ;
+            float bZ = rayZ;
+            float hitGap = behind;
+#endif
             for (int j = 0; j < SSR_REFINE; j++) {
                 float m = (a + b) * 0.5;
                 float mz = 1.0 / mix(invZ0, invZ1, m);
+#ifdef SSR_CLEANUP
+                float midSceneZ = viewZ(texture2D(depthtex1, s0 + d * m).r);
+                float midGap = midSceneZ - mz;
+                if (midGap > 0.0 && midSceneZ < -1.0) {
+                    b = m;
+                    bZ = mz;
+                    hitGap = midGap;
+                } else {
+                    a = m;
+                    aZ = mz;
+                }
+#else
                 if (viewZ(texture2D(depthtex1, s0 + d * m).r) - mz > 0.0) b = m;
                 else a = m;
+#endif
             }
             vec2 uv = s0 + d * b;
             vec2 edge = min(uv, 1.0 - uv);
             float fade = smoothstep(0.0, 0.07, min(edge.x, edge.y)) * (1.0 - 0.6 * b / tMax);
+#ifdef SSR_CLEANUP
+            // A crossing should fit in the final depth interval, with room for depth quantization.
+            // Fade larger gaps back to the sky reflection to hide smears at silhouettes.
+            float tolerance = abs(bZ - aZ) + 0.05;
+            fade *= 1.0 - smoothstep(tolerance, tolerance + 0.25, hitGap);
+#endif
             return vec4(texture2D(colortex0, uv).rgb, fade);
         }
         prevT = t;
+#ifdef SSR_CLEANUP
+        prevRayZ = rayZ;
+#endif
     }
     return vec4(0.0);
 }

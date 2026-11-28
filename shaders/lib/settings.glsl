@@ -32,6 +32,7 @@
 #define BLOOM // Soft glow around bright light sources.
 #define BLOOM_STRENGTH 1.0 // [0.25 0.5 0.75 1.0 1.25 1.5 2.0]
 #define VIGNETTE // Slightly darker screen corners.
+//#define WARM_LOOK // Warm's dusk colors, ambient fill and highlight bloom.
 
 // ---------- Waving plants ----------
 #define WAVING_PLANTS // Grass, flowers and crops sway in the wind.
@@ -43,3 +44,4 @@
 #define SHADOW_MAX_HEIGHT 16 // [0 4 8 16 32]
 //#define SHADOW_ENTITIES // Mobs and players cast shadows too.
 //#define WATER_SSR // Water reflects nearby blocks (screen-space reflections).
+//#define SSR_CLEANUP // Fade block reflection hits that cross a large depth jump.

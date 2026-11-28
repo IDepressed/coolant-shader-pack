@@ -26,11 +26,11 @@ Pick one in Shader Pack Settings > Profile. Every setting in the menu also shows
 |---|---|---|
 | Coolest | The lightest look: no clouds, bloom, waves or swaying plants | least |
 | Cool (default) | Clouds, bloom, water waves and cloud reflections, swaying plants and leaves | a bit more |
-| Warm | Cool plus real sun and moon shadows near you, and water that reflects blocks | much more |
+| Warm | Cool plus real sun and moon shadows near you, water that reflects blocks, and Warm Look colors and bloom | much more |
 
-Warm's shadows have two limits you can set: **Shadow Distance** (how far from you shadows are drawn,
-which is also what controls their cost) and **Shadow Height Limit** (shadows from blocks more than
-that many blocks above the surface they fall on aren't drawn).
+Warm's shadows have two limits you can set: **Shadow Distance** (32 blocks by default, which
+concentrates shadow detail near you and controls cost) and **Shadow Height Limit** (shadows from
+blocks more than that many blocks above the surface they fall on aren't drawn).
 
 ## Install
 

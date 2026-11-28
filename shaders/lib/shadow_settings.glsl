@@ -6,7 +6,7 @@
 */
 
 const int shadowMapResolution = 1024; // [512 1024 1536]
-const float shadowDistance = 48.0; // [32.0 48.0 64.0 96.0]
+const float shadowDistance = 32.0; // [32.0 48.0 64.0 96.0]
 const float shadowDistanceRenderMul = 1.0;
 
 // How strongly shadow detail is concentrated near you (0 = evenly spread). Not a menu option.

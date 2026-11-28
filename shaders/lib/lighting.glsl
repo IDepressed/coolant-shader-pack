@@ -80,6 +80,12 @@ vec3 skyLighting(vec3 normal, bool hasNormal, vec2 lm, float ao, float foliage, 
         light += sunLight * diffuse * skyAccess * mix(1.0, ao, 0.25);
 
         // Sky light (brighter on surfaces facing up)
+        #ifdef WARM_LOOK
+            // Blend in warm ground bounce at the same luminance as sky light.
+            float groundAmount = clamp(-upness, 0.0, 1.0) * 0.22;
+            vec3 groundAmbient = luma(skyAmbient) * vec3(1.35, 0.955, 0.415);
+            skyAmbient = mix(skyAmbient, groundAmbient, groundAmount);
+        #endif
         light += skyAmbient * (0.72 + 0.28 * upness) * (lm.y * lm.y) * ao;
 
         // A little light in caves so they're not pitch black (follows the vanilla Brightness slider)

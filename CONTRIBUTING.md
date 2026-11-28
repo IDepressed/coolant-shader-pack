@@ -115,7 +115,7 @@ Minecraft"). For a first in-game test, on Cool:
 
 Then on Warm:
 - at noon, trees and walls cast shadows on the side away from the sun, and the shadows fade out
-  smoothly around 40 blocks away instead of ending in a line;
+  smoothly before the default 32-block range ends;
 - a platform more than 16 blocks up casts no shadow;
 - water by a shore reflects the blocks behind it, and nothing else looks mirrored, including rain
   and your held item.

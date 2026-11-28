@@ -23,7 +23,7 @@ Vulkan SDK or the KhronosGroup/glslang releases on GitHub.
 | Command | What it does |
 |---|---|
 | `python3 gen_wrappers.py` | Regenerates every `.vsh/.fsh` wrapper in shaders/, world-1/, world1/ from the PROGRAMS table (and removes stale ones). |
-| `python3 validate.py` | Expands includes like Iris does, then compiles every program, for each test profile and dimension, with glslangValidator **and** Mesa (compile + link). Also cross-checks the menu (screens, sliders, profiles, lang labels, option usage, program toggles). Exit code 0 = clean. Test profiles are in the PROFILES table at the top: COOL, COOLEST, ALL_OFF, WARM, WARM_ALL, WARM_MIN. Add new options there. |
+| `python3 validate.py` | Expands includes like Iris does, then compiles every program, for each test profile and dimension, with glslangValidator **and** Mesa (compile + link). Also cross-checks the menu (screens, sliders, profiles, lang labels, option usage, program toggles). Exit code 0 = clean. Add new options to the PROFILES table, which includes WARM_CLEAN_REFLECTIONS to test Warm with just Reflection Cleanup added. |
 | `python3 core_check.py` | Rough emulation of Iris converting legacy GLSL to core profile, then compiles. Catches names that become reserved words. |
 | `python3 compare_profiles.py v2` | Preprocesses every Cool and Coolest stage of a baseline (a git tag such as `v2`, or a path to an unzipped pack's shaders folder) and of the current pack, and compares them. Programs a profile switches off are skipped. Exit code 1 if anything differs. Use it to prove a change didn't make Cool or Coolest more expensive. |
 | `python3 package.py <folder>` | Builds `Coolant-<version>.zip` (shaders/ plus README.txt, ready for Iris) and a dev kit zip. Set VERSION at the top first. |

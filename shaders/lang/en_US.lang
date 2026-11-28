@@ -1,7 +1,7 @@
 profile.COOLEST=Coolest  §7- §aleast heat
 profile.COOL=Cool  §7- §ea bit more
 profile.WARM=Warm  §7- §cmuch more
-profile.comment=Coolest: the lightest possible (no clouds, bloom, waves or swaying plants). Cool: the default balance. Warm: Cool plus real shadows and water that reflects blocks. Even Coolest does more work than shaders off. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
+profile.comment=Coolest: the lightest possible (no clouds, bloom, waves or swaying plants). Cool: the default balance. Warm: Cool plus real shadows, water that reflects blocks, and Warm Look colors and bloom. Even Coolest does more work than shaders off. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
 
 screen.LIGHTING=Lighting  §7Heat: §aBasically none
 screen.LIGHTING.comment=Light strengths. None of these change the heat. Heat ratings say how much hotter a setting makes your laptop when it's on: §aBasically none§r, §eLow§r, §6Medium§r, §cHigh§r. They're estimates from how much work each effect adds, not measurements. The heat test in README.txt measures your laptop.
@@ -48,15 +48,19 @@ option.WATER_CLOUD_REFLECTIONS=Clouds in Water  §7Heat: §eLow
 option.WATER_CLOUD_REFLECTIONS.comment=Clouds show up in water reflections. Needs Clouds turned on. Heat: §eLow§r. The cloud noise again for each water pixel, only while water is on screen.
 option.WATER_SSR=Block Reflections  §7Heat: §6Medium
 option.WATER_SSR.comment=Water reflects nearby blocks that are on screen. Things off screen can't be reflected and show the sky instead. Heat: §6Medium§r. An extra full-screen pass every frame, plus a short ray search for each water pixel.
+option.SSR_CLEANUP=Reflection Cleanup  §7Heat: §eLow
+option.SSR_CLEANUP.comment=Softens streaks where a block reflection crosses a depth edge. Needs Block Reflections. Heat: §eLow§r. Adds a little math to each ray and reuses the same depth reads.
 
 option.EXPOSURE=Brightness  §7Heat: §aBasically none
 option.EXPOSURE.comment=Overall image brightness. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
 option.SATURATION=Saturation  §7Heat: §aBasically none
 option.SATURATION.comment=Color intensity. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
 option.BLOOM=Bloom  §7Heat: §6Medium
-option.BLOOM.comment=Soft glow around bright things. Heat: §6Medium§r. The biggest cost in Cool: a blurred copy of the whole screen every frame plus 16 extra texture reads per pixel.
+option.BLOOM.comment=Soft glow around bright things. Heat: §6Medium§r. Blurs a copy of the whole screen every frame, plus 16 extra texture reads per pixel in Cool or 12 with Warm Look.
 option.BLOOM_STRENGTH=Bloom Strength  §7Heat: §aBasically none
 option.BLOOM_STRENGTH.comment=How strong the glow is. Heat: §aBasically none§r. It only changes a number in math that runs anyway.
+option.WARM_LOOK=Warm Look  §7Heat: §aBasically none
+option.WARM_LOOK.comment=Restyles the Overworld at dusk, adds a hint of warm light under ledges, and gives bright objects a tighter glow when Bloom is on. Heat: §aBasically none§r. It reuses existing lighting and uses fewer bloom samples.
 option.VIGNETTE=Vignette  §7Heat: §aBasically none
 option.VIGNETTE.comment=Slightly darker screen corners. Heat: §aBasically none§r. A few math operations per pixel.
 
@@ -70,9 +74,9 @@ option.WAVING_SPEED.comment=How fast plants and leaves sway. Heat: §aBasically 
 option.SHADOWS=Shadows  §7Heat: §cHigh
 option.SHADOWS.comment=Real sun and moon shadows. Heat: §cHigh§r. The most expensive effect in this pack: the world near you is drawn a second time from the sun's view every frame. Shadow Distance controls how much.
 option.shadowDistance=Shadow Distance  §7Heat: §cHigh
-option.shadowDistance.comment=How far from you shadows are drawn, in blocks. Beyond it, the regular sky-light shading takes over. Heat: §cHigh§r. This is the setting that controls the cost of shadows: everything within this distance is drawn again every frame, so 96 draws several times as much as 48. If Warm is too hot, try 32 first.
-value.shadowDistance.32.0=32 blocks §a(less heat)
-value.shadowDistance.48.0=48 blocks §7(default)
+option.shadowDistance.comment=How far from you shadows are drawn, in blocks. Beyond it, the regular sky-light shading takes over. Heat: §cHigh§r. Higher values draw more terrain into the same shadow map. The default 32 keeps nearby shadows sharper and redraws less terrain.
+value.shadowDistance.32.0=32 blocks §7(default)
+value.shadowDistance.48.0=48 blocks §e(more heat)
 value.shadowDistance.64.0=64 blocks §6(more heat)
 value.shadowDistance.96.0=96 blocks §c(much more heat)
 option.SHADOW_MAX_HEIGHT=Shadow Height Limit  §7Heat: §aBasically none
