@@ -21,7 +21,8 @@ passes. Warm is opt-in and adds a short-range shadow map and water that reflects
    Reflections on, translucents also write colortex1 (water normal and reflection strength).
 4. **composite** (Warm, Block Reflections on, Overworld and End; full-screen pass): screen-space
    reflections on water pixels. Every other pixel is copied through after two texture reads.
-5. **final** (full-screen pass): bloom from colortex0 mipmaps (16 taps over 4 small mip levels),
+5. **final** (full-screen pass): bloom from colortex0 mipmaps (16 taps over 4 small mip levels by
+   default, 12 over 3 with Warm Look),
    exposure (eye adaptation from eyeBrightnessSmooth), ACES filmic curve, saturation, vignette,
    gamma, dithering.
 
@@ -53,7 +54,9 @@ across open ground.
 - **Coverage and cost.** Iris' orthographic shadow projection covers `shadowDistance` blocks
   around the player. With `shadowDistanceRenderMul = 1.0`, Iris only draws terrain inside a box
   reaching Shadow Distance blocks from the player into the shadow map (and limits the shadow
-  render distance to 3 chunks at the default 48), so Shadow Distance controls the cost.
+  render distance to 2 chunks at the default 32), so Shadow Distance controls the cost. Compared
+  with 48, the same 1024² map has 50% more texels per block at the center and loses distant shadows
+  earlier.
 - **Distortion.** `p / (length(p) * 0.6 + 0.4)` on shadow clip-space xy, in the shadow vertex
   shader and in the lookup (both call `shadowDistortion()` in lib/shadows.glsl). Near the player,
   texels are 2.5 times denser than without it.
@@ -84,7 +87,7 @@ across open ground.
     sin(elevation)), but its casters are outside the box, so it would get full sun even under
     trees. The world fade ends at shadowDistance - margin, over 8 blocks, with
     `margin = clamp(4 / tan(elevation), 2, shadowDistance / 2)`: room for casters about 4 blocks
-    up. At midday it ends near 46 blocks (the light-space fade wins), at 20 degrees near 37.
+    up. At midday it ends near 29 blocks (the light-space fade wins), at 20 degrees near 21.
 - **Enclosed spaces.** Inside the range, direct light = shadow visibility times
   `smoothstep(0.55, 0.85, skyLight)`, so caves and interiors stay dark even where the shadow map
   (which only holds terrain within range) says lit.
@@ -122,6 +125,11 @@ across open ground.
   4. Confidence fades within 7% of a screen edge and by up to 60% along the ray.
   5. `color = mix(color, hit, confidence * min(1.6 * strength, 1) * distanceFade)`. The 1.6 makes
      reflections a little stronger than physically correct so blocks are easy to see.
+- **Reflection Cleanup (SSR_CLEANUP)** is off by default. It carries the depth gap from the
+  already-sampled hit through refinement and skips treating near-hand samples as hits there.
+  Confidence falls over the next quarter block when the remaining gap exceeds the final ray
+  depth interval plus 0.05 blocks. This fades streaks at depth edges into the original reflection
+  with the same sample count. Thin details can also fade.
 - With Block Reflections on, shaders.properties sets `rain.depth=true` so rain and snow write
   depth and fail the distance check. Iris discards rain pixels below 0.1 alpha, so only the
   visible streaks write depth.
@@ -133,6 +141,16 @@ across open ground.
   bloom, and final samples a mipmapped colortex0 (reflection lookups must force mip level 0).
 - Limits: only what's on screen can be reflected. Elsewhere the water keeps its sky and cloud
   reflection from gbuffers_water.
+
+## Warm Look (WARM_LOOK)
+
+- In the Overworld, the existing twilight light and sky blends use softer amber sunlight and a
+  muted lavender shade. The shared sky function also carries the palette into haze and reflected sky.
+- Downward faces get a small warm tint in their existing sky ambient light. Sky light and vertex AO
+  still control how much fill reaches a surface.
+- With Bloom on, the final pass uses 12 taps over mip levels 2 through 4. A soft brightness cutoff
+  on the blurred result limits the additive glow to bright areas while preserving the base scene.
+  The pass still generates the same mipmaps.
 
 ## Iris behaviors this pack relies on (checked in the Iris 1.21.11 source)
 
@@ -155,6 +173,9 @@ Paths below are under `common/src/main/java/net/irisshaders/iris/`.
 - Default clear colors: colortex0 = fog color, colortex1 = white, others = transparent black.
 - Boolean options are only recognized from `#define` lines used with `#ifdef` / `#ifndef`
   (not `#if defined`). shadow.glsl has an `#ifdef SHADOW_ENTITIES` block for that reason.
+- `shaderpack/option/ProfileSet.java` parses a bare boolean option as true and `!OPTION` as
+  false. Both new switches are listed explicitly in all profiles so choosing a profile sets them
+  to its defaults.
 - An explicit `shadowDistanceRenderMul` sets the shadow render distance to
   (shadowDistance * mul + 15) / 16 chunks and culls shadow geometry outside a box reaching
   shadowDistance * mul blocks from the player.
@@ -204,10 +225,12 @@ colored green, yellow, gold and red with § codes. Iris reads lang files as UTF-
 Minecraft's text renderer applies the codes. The ratings are estimates from the work each effect
 adds on the 820M, not measurements:
 - Basically none: changes a constant in math that runs anyway, or a few operations per pixel
-  (strength/color/amount sliders, Held Light, Waves, Vignette, Shadow Height Limit).
+  (strength/color/amount sliders, Held Light, Waves, Vignette, Shadow Height Limit). Warm Look
+  adds a little lighting math and uses fewer bloom taps when Bloom is on.
 - Low: noise or vertex math in passes that already run, or a small part of the shadow cost
-  (Clouds, Clouds in Water, Waving Plants/Leaves, Mob Shadows, Shadow Sharpness).
-- Medium: Bloom (mipmaps of the whole screen every frame plus 16 texture reads per pixel) and
+  (Clouds, Clouds in Water, Waving Plants/Leaves, Mob Shadows, Shadow Sharpness). Reflection
+  Cleanup adds math when tracing block reflections and reuses the same samples.
+- Medium: Bloom (mipmaps of the whole screen every frame plus 12 to 16 texture reads per pixel) and
   Block Reflections (an extra full-screen pass plus ray steps on water pixels).
 - High: Shadows (the nearby world is drawn a second time every frame). Shadow Distance and Shadow
   Sharpness label their values "less heat" / "more heat" relative to the default.
@@ -227,17 +250,18 @@ that every value label names a real value.
 - **Cool** (default): everything in settings.glsl as written (SHADOWS and WATER_SSR off).
 - **Coolest**: also turns off CLOUDS, BLOOM, WATER_WAVES, WATER_CLOUD_REFLECTIONS, WAVING_PLANTS,
   WAVING_LEAVES.
-- **Warm**: Cool plus SHADOWS and WATER_SSR.
-- Every profile lists SHADOWS and WATER_SSR explicitly, so switching profiles always resets them.
+- **Warm**: Cool plus SHADOWS, WATER_SSR, and WARM_LOOK. SSR_CLEANUP is an opt-in Water setting.
+- Every profile lists SHADOWS, WATER_SSR, WARM_LOOK, and SSR_CLEANUP explicitly, so switching
+  profiles always resets them.
 
 ## Verification status
 
 - Every program compiles with zero errors in glslangValidator and in Mesa's GLSL compiler
-  (llvmpipe, OpenGL 4.5 compatibility) for six test profiles (Cool, Coolest, everything off, Warm,
-  Warm with every extra on, Warm with its extras at minimum) in all three dimensions
+  (llvmpipe, OpenGL compatibility) for seven test profiles (Cool, Coolest, everything off, Warm,
+  Warm with Reflection Cleanup, Warm with every extra on, Warm with its extras at minimum) in all three dimensions
   (`tools/validate.py`). An emulation of Iris' conversion to core-profile GLSL also compiles
   (`tools/core_check.py`).
-- Cool and Coolest preprocess to exactly the same code as v1, stage by stage
+- Cool and Coolest preprocess to exactly the same code as v2, stage by stage
   (`tools/compare_profiles.py`, 252 of 252 identical). With the program toggles and lazily created
   targets above, they also have the same passes and render targets as v1.
 - A synthetic scene was rendered through the real programs, including an emulated shadow pass and

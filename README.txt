@@ -15,7 +15,7 @@ Keys: K = shaders on/off, R = reload shaders, O = open the shader screen.
 PROFILES  (Shader Packs > Shader Pack Settings > Profile)
 - Cool (default): clouds, bloom glow, water waves, swaying plants.
 - Coolest: turns those four off for the least GPU work.
-- Warm: Cool plus real shadows and water that reflects blocks.
+- Warm: Cool plus real shadows, water that reflects blocks, and Warm Look.
   Runs noticeably hotter than Cool. Use it when you don't mind that,
   like when you're plugged in at a desk.
 Every effect also has its own switch or slider in the same menu.
@@ -35,10 +35,11 @@ heat test below measures your laptop.
 
 
 WARM SETTINGS  (Shader Pack Settings > Shadows (Warm), and Water)
-- Shadow Distance (32 / 48 / 64 / 96 blocks, default 48): how far from you
+- Shadow Distance (32 / 48 / 64 / 96 blocks, default 32): how far from you
   shadows are drawn. This is the setting that controls their cost. Shadows fade
   out a little before it (sooner when the sun is low), and the regular
-  Cool-style shading takes over.
+  Cool-style shading takes over. The shorter default makes nearby shadows sharper
+  and draws less terrain. Try 48 if you prefer a longer reach.
 - Shadow Height Limit (4 / 8 / 16 / 32 / Off, default 16): shadows from blocks
   more than this many blocks above the surface they fall on aren't drawn. That
   includes giant jungle tree tops, so jungle floors look sunnier than in Cool.
@@ -49,11 +50,15 @@ WARM SETTINGS  (Shader Pack Settings > Shadows (Warm), and Water)
 - Mob Shadows (off by default): mobs and players cast shadows too.
 - Block Reflections (Water screen, on in Warm): water reflects blocks that are
   on screen. Things off screen or behind you show the sky reflection instead.
+- Reflection Cleanup (Water screen, off by default): fades uncertain hits near
+  depth edges, reducing streaks when Block Reflections is on. Heat: Low.
+- Warm Look (Color and Glow screen, on in Warm): softer amber and lavender at
+  dusk, a little warmth under ledges, and tighter bloom around bright objects
+  when Bloom is on. Heat: Basically none.
 
 FIRST TIME ON WARM  (a quick check, since Warm hasn't been tested in-game yet)
 1. At noon, trees and walls near you cast shadows on the side away from the sun.
-2. At midday, shadows fade out smoothly around 40 blocks away (at the default
-   distance) instead of ending in a hard line.
+2. At midday, shadows fade before the default 32-block range without a hard edge.
 3. Water by a shore reflects the blocks behind it.
 4. Nothing except water looks mirrored.
 If any of these fail, switch back to Cool and report it with a screenshot
@@ -81,7 +86,7 @@ Coolant on Coolest, Coolant on Cool, and Coolant on Warm.
 Success: Coolant Cool holds 30 FPS with GPU use well below 100%, and lands much
 closer to "shaders off" than to Complementary Potato. Warm will be higher than
 Cool; the numbers show you how much the shadows and reflections cost on your
-laptop. If Warm is too hot, try Shadow Distance 32 first.
+laptop. If Warm is too hot, try turning Block Reflections off.
 
 
 IF SOMETHING GOES WRONG

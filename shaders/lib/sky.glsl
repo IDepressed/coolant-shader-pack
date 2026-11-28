@@ -20,7 +20,11 @@ float twilightFactor(float sunElev) {
 
 vec3 sunlightColor(float sunElev) {
     vec3 noon = vec3(1.00, 0.93, 0.82);
-    vec3 low = vec3(1.00, 0.48, 0.18);
+    #ifdef WARM_LOOK
+        vec3 low = vec3(0.94, 0.56, 0.23);
+    #else
+        vec3 low = vec3(1.00, 0.48, 0.18);
+    #endif
     vec3 c = mix(low, noon, smoothstep(0.02, 0.45, sunElev));
     return c * smoothstep(-0.04, 0.10, sunElev) * 3.0;
 }
@@ -56,7 +60,11 @@ vec3 ambientColorFrom(float sunElev) {
     float twi = twilightFactor(sunElev);
     vec3 dayAmb = vec3(0.60, 0.73, 1.00) * 1.05;
     vec3 nightAmb = vec3(0.20, 0.26, 0.42) * 0.07;
-    vec3 twiAmb = vec3(0.62, 0.44, 0.46) * 0.30;
+    #ifdef WARM_LOOK
+        vec3 twiAmb = vec3(0.52, 0.45, 0.59) * 0.30;
+    #else
+        vec3 twiAmb = vec3(0.62, 0.44, 0.46) * 0.30;
+    #endif
     vec3 a = mix(nightAmb, dayAmb, day) + twiAmb * twi;
     a = mix(a, vec3(luma(a)) * 0.80, rainStrength * 0.70);
     return a * AMBIENT_STRENGTH;
@@ -82,9 +90,17 @@ vec3 skyColorFrom(vec3 dir, vec3 up, vec3 sunDir, float sunElev, bool withSun, b
 
     vec3 zenith = mix(vec3(0.0030, 0.0055, 0.0140), vec3(0.10, 0.24, 0.78), day);
     vec3 horizon = mix(vec3(0.0100, 0.0160, 0.0320), vec3(0.48, 0.66, 1.00), day);
-    vec3 twiHorizon = mix(vec3(0.28, 0.18, 0.40), vec3(1.10, 0.42, 0.12), facing * facing);
+    #ifdef WARM_LOOK
+        vec3 twiHorizon = mix(vec3(0.26, 0.22, 0.38), vec3(0.86, 0.48, 0.26), facing * facing);
+    #else
+        vec3 twiHorizon = mix(vec3(0.28, 0.18, 0.40), vec3(1.10, 0.42, 0.12), facing * facing);
+    #endif
     horizon = mix(horizon, twiHorizon, twi);
-    zenith = mix(zenith, vec3(0.12, 0.14, 0.34), twi * 0.55);
+    #ifdef WARM_LOOK
+        zenith = mix(zenith, vec3(0.14, 0.16, 0.31), twi * 0.55);
+    #else
+        zenith = mix(zenith, vec3(0.12, 0.14, 0.34), twi * 0.55);
+    #endif
 
     float h = 1.0 - clamp(elev, 0.0, 1.0);
     h *= h;
@@ -95,7 +111,11 @@ vec3 skyColorFrom(vec3 dir, vec3 up, vec3 sunDir, float sunElev, bool withSun, b
 
     // Glow around the sun, strongest at sunrise and sunset
     float cs = clamp(dot(dir, sunDir), 0.0, 1.0);
-    vec3 glowCol = mix(vec3(1.00, 0.50, 0.18), vec3(1.00, 0.86, 0.66), smoothstep(0.0, 0.45, sunElev));
+    #ifdef WARM_LOOK
+        vec3 glowCol = mix(vec3(0.98, 0.60, 0.30), vec3(1.00, 0.86, 0.66), smoothstep(0.0, 0.45, sunElev));
+    #else
+        vec3 glowCol = mix(vec3(1.00, 0.50, 0.18), vec3(1.00, 0.86, 0.66), smoothstep(0.0, 0.45, sunElev));
+    #endif
     float glow = pow(cs, 5.0) * 0.22 + pow(cs, 48.0) * 0.85;
     sky += glowCol * glow * (day * 0.35 + twi * 1.30) * (1.0 - rainStrength * 0.8);
 
@@ -110,7 +130,11 @@ vec3 skyColorFrom(vec3 dir, vec3 up, vec3 sunDir, float sunElev, bool withSun, b
 
     if (withSun) {
         float disc = smoothstep(0.99910, 0.99940, cs);
-        vec3 discCol = mix(vec3(1.0, 0.45, 0.15), vec3(1.0, 0.95, 0.88), smoothstep(0.0, 0.3, sunElev));
+        #ifdef WARM_LOOK
+            vec3 discCol = mix(vec3(0.98, 0.58, 0.25), vec3(1.0, 0.95, 0.88), smoothstep(0.0, 0.3, sunElev));
+        #else
+            vec3 discCol = mix(vec3(1.0, 0.45, 0.15), vec3(1.0, 0.95, 0.88), smoothstep(0.0, 0.3, sunElev));
+        #endif
         sky += discCol * disc * 40.0 * (1.0 - rainStrength) * smoothstep(-0.03, 0.01, elev);
     }
     return sky;

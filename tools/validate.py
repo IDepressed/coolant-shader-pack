@@ -30,14 +30,16 @@ COOLEST_OFF = ["CLOUDS", "BLOOM", "WATER_WAVES", "WATER_CLOUD_REFLECTIONS", "WAV
 # Every boolean that is on by default (catches code that only compiles with options on)
 ALL_BOOLS = COOLEST_OFF + ["HAND_LIGHT", "VIGNETTE"]
 WARM_ON = ["SHADOWS", "WATER_SSR"]
+WARM_DEFAULTS = WARM_ON + ["WARM_LOOK"]
 
 # Profiles as the menu defines them, plus stress variants
 PROFILES = {
     "COOL": {},
     "COOLEST": {"off": COOLEST_OFF},
     "ALL_OFF": {"off": ALL_BOOLS},
-    "WARM": {"on": WARM_ON},
-    "WARM_ALL": {"on": WARM_ON + ["SHADOW_ENTITIES"], "values": {"SHADOW_MAX_HEIGHT": "0"}},
+    "WARM": {"on": WARM_DEFAULTS},
+    "WARM_CLEAN_REFLECTIONS": {"on": WARM_DEFAULTS + ["SSR_CLEANUP"]},
+    "WARM_ALL": {"on": WARM_DEFAULTS + ["SSR_CLEANUP", "SHADOW_ENTITIES"], "values": {"SHADOW_MAX_HEIGHT": "0"}},
     "WARM_MIN": {"on": WARM_ON, "off": ALL_BOOLS},
 }
 

@@ -38,11 +38,15 @@ void main() {
     vec3 color = texture2D(colortex0, texcoord).rgb;
 
     #ifdef BLOOM
-        // 16 taps spread over 4 small mipmap levels (1/4 to 1/32 resolution)
+        // Four symmetric taps per level. Warm samples only the three tighter levels.
         vec2 px = vec2(1.0 / viewWidth, 1.0 / viewHeight);
         vec3 bloom = vec3(0.0);
         float total = 0.0;
+        #ifdef WARM_LOOK
+        for (int i = 0; i < 3; i++) {
+        #else
         for (int i = 0; i < 4; i++) {
+        #endif
             float lod = 2.0 + float(i);
             vec2 o = px * exp2(lod) * 0.75;
             vec3 s = texture2D(colortex0, texcoord + vec2( o.x,  o.y), lod).rgb
@@ -54,7 +58,13 @@ void main() {
             total += w;
         }
         bloom /= total;
+        #ifdef WARM_LOOK
+            // Keep the original scene sharp and let only bright neighborhoods contribute glow.
+            float highlight = smoothstep(0.20, 0.80, luma(bloom));
+            color += bloom * (0.16 * BLOOM_STRENGTH * highlight);
+        #else
         color = mix(color, bloom, 0.10 * BLOOM_STRENGTH);
+        #endif
     #endif
 
     // Exposure: brighter at night and underground, like your eyes adjusting
